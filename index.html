@@ -64,6 +64,32 @@
         <div id="capability-grid" class="capability-grid"></div>
       </section>
 
+      <section class="workflow-builder" aria-labelledby="builder-title">
+        <div class="workflow-builder__intro">
+          <p class="eyebrow">DE LA PROMPT LA PR</p>
+          <h2 id="builder-title">Genereaza fluxul demonstratiei</h2>
+          <p>
+            Alege o cerinta si vezi cum poate Copilot sa transforme intentia
+            intr-o schimbare publicata si gata de review.
+          </p>
+
+          <form id="workflow-form" class="workflow-form">
+            <label for="scenario">Tipul schimbarii</label>
+            <select id="scenario" name="scenario">
+              <option value="feature">Functionalitate noua</option>
+              <option value="bugfix">Corectie de eroare</option>
+              <option value="documentation">Documentatie</option>
+            </select>
+            <button type="submit">Genereaza fluxul</button>
+          </form>
+        </div>
+
+        <div class="workflow-output">
+          <p id="workflow-label" class="workflow-output__label"></p>
+          <ol id="workflow-steps" aria-live="polite"></ol>
+        </div>
+      </section>
+
       <section class="repository-flow" aria-labelledby="flow-title">
         <div>
           <p class="eyebrow">FLUX GITHUB</p>
@@ -85,4 +111,3 @@
     <script type="module" src="src/app.js"></script>
   </body>
 </html>
-
