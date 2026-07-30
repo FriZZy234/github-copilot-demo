@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="O demonstratie interactiva a capabilitatilor GitHub Copilot."
+    />
+    <title>GitHub Copilot Demo</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main>
+      <header class="hero">
+        <div class="hero__copy">
+          <p class="eyebrow">LIVE REPOSITORY DEMO</p>
+          <h1>De la idee la <span>Pull Request</span></h1>
+          <p class="hero__lead">
+            Un exemplu simplu despre cum GitHub Copilot poate explora, scrie,
+            testa si publica schimbari intr-un repository.
+          </p>
+        </div>
+
+        <dl class="metrics" aria-label="Detalii despre proiect">
+          <div>
+            <dt>6</dt>
+            <dd>capabilitati</dd>
+          </div>
+          <div>
+            <dt>0</dt>
+            <dd>dependinte</dd>
+          </div>
+          <div>
+            <dt>1</dt>
+            <dd>flux complet</dd>
+          </div>
+        </dl>
+      </header>
+
+      <section class="catalog" aria-labelledby="catalog-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">CAPABILITATI</p>
+            <h2 id="catalog-title">Ce poate face Copilot?</h2>
+          </div>
+
+          <form id="capability-search" class="search" role="search">
+            <label for="query">Cauta o capabilitate</label>
+            <div class="search__controls">
+              <input
+                id="query"
+                name="query"
+                type="search"
+                placeholder="Ex: teste, Git, documentatie"
+                autocomplete="off"
+              />
+              <button type="submit">Cauta</button>
+            </div>
+          </form>
+        </div>
+
+        <p id="result-count" class="result-count" aria-live="polite"></p>
+        <div id="capability-grid" class="capability-grid"></div>
+      </section>
+
+      <section class="repository-flow" aria-labelledby="flow-title">
+        <div>
+          <p class="eyebrow">FLUX GITHUB</p>
+          <h2 id="flow-title">O cerinta, un rezultat verificabil</h2>
+        </div>
+        <ol>
+          <li><span>01</span> Analizeaza repository-ul</li>
+          <li><span>02</span> Implementeaza schimbarea</li>
+          <li><span>03</span> Ruleaza testele</li>
+          <li><span>04</span> Creeaza branch, commit si PR</li>
+        </ol>
+      </section>
+    </main>
+
+    <footer>
+      Creat ca demonstratie live cu GitHub Copilot.
+    </footer>
+
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>
+
