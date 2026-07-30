@@ -4,8 +4,25 @@ import assert from "node:assert/strict";
 import {
   CAPABILITIES,
   buildWorkflow,
+  calculateWorkflowProgress,
   filterCapabilities,
+  loadWorkflowProgress,
+  normalizeCompletedSteps,
+  saveWorkflowProgress,
 } from "../src/app.js";
+
+function createMemoryStorage() {
+  const values = new Map();
+
+  return {
+    getItem(key) {
+      return values.get(key) ?? null;
+    },
+    setItem(key, value) {
+      values.set(key, value);
+    },
+  };
+}
 
 test("returns every capability for an empty query", () => {
   assert.deepEqual(filterCapabilities(""), CAPABILITIES);
@@ -52,5 +69,71 @@ test("rejects unsupported workflow scenarios", () => {
   assert.throws(
     () => buildWorkflow("deployment"),
     /Scenariul "deployment" nu este suportat/,
+  );
+});
+
+test("normalizes completed workflow steps", () => {
+  assert.deepEqual(normalizeCompletedSteps([4, 1, 4], 6), [1, 4]);
+  assert.throws(
+    () => normalizeCompletedSteps([6], 6),
+    /in afara fluxului/,
+  );
+  assert.throws(
+    () => normalizeCompletedSteps({}, 6),
+    /trebuie sa fie iterabili/,
+  );
+});
+
+test("calculates workflow completion progress", () => {
+  assert.deepEqual(calculateWorkflowProgress([0, 2, 5], 6), {
+    completedCount: 3,
+    totalCount: 6,
+    percentage: 50,
+  });
+  assert.deepEqual(calculateWorkflowProgress([], 0), {
+    completedCount: 0,
+    totalCount: 0,
+    percentage: 0,
+  });
+});
+
+test("persists progress independently for each workflow scenario", () => {
+  const storage = createMemoryStorage();
+
+  assert.deepEqual(
+    saveWorkflowProgress(storage, "feature", new Set([3, 1, 3])),
+    [1, 3],
+  );
+  saveWorkflowProgress(storage, "bugfix", [0]);
+
+  assert.deepEqual(loadWorkflowProgress(storage, "feature"), [1, 3]);
+  assert.deepEqual(loadWorkflowProgress(storage, "bugfix"), [0]);
+  assert.deepEqual(loadWorkflowProgress(storage, "documentation"), []);
+});
+
+test("rejects malformed persisted progress", () => {
+  assert.throws(
+    () =>
+      loadWorkflowProgress(
+        {
+          getItem() {
+            return "{not-json";
+          },
+        },
+        "feature",
+      ),
+    /nu este JSON valid/,
+  );
+  assert.throws(
+    () =>
+      loadWorkflowProgress(
+        {
+          getItem() {
+            return "[6]";
+          },
+        },
+        "feature",
+      ),
+    /contine pasi invalizi/,
   );
 });

@@ -85,7 +85,42 @@
         </div>
 
         <div class="workflow-output">
-          <p id="workflow-label" class="workflow-output__label"></p>
+          <div class="workflow-output__header">
+            <p id="workflow-label" class="workflow-output__label"></p>
+            <button
+              id="workflow-reset"
+              class="workflow-reset"
+              type="button"
+            >
+              Reseteaza progresul
+            </button>
+          </div>
+          <div class="workflow-progress">
+            <div class="workflow-progress__summary">
+              <p
+                id="workflow-progress-label"
+                class="workflow-progress__label"
+                aria-live="polite"
+              ></p>
+              <span
+                id="workflow-progress-percentage"
+                class="workflow-progress__percentage"
+                aria-hidden="true"
+              ></span>
+            </div>
+            <progress
+              id="workflow-progress"
+              max="6"
+              value="0"
+              aria-labelledby="workflow-progress-label"
+            ></progress>
+          </div>
+          <p
+            id="workflow-persistence-status"
+            class="workflow-persistence-status"
+            aria-live="polite"
+            hidden
+          ></p>
           <ol id="workflow-steps" aria-live="polite"></ol>
         </div>
       </section>
