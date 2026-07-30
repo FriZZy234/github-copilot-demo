@@ -102,6 +102,7 @@ h1 span {
 }
 
 .catalog,
+.workflow-builder,
 .repository-flow {
   padding: 84px 0;
 }
@@ -136,22 +137,28 @@ h2 {
 }
 
 input,
+select,
 button {
   min-height: 46px;
   border: 1px solid var(--border);
   font: inherit;
 }
 
-input {
+input,
+select {
   width: 100%;
   padding: 0 14px;
-  border-radius: 8px 0 0 8px;
   outline: none;
   background: var(--surface);
   color: var(--text);
 }
 
-input:focus {
+input {
+  border-radius: 8px 0 0 8px;
+}
+
+input:focus,
+select:focus {
   border-color: var(--accent-bright);
   box-shadow: 0 0 0 3px rgb(139 92 246 / 18%);
 }
@@ -238,6 +245,93 @@ button:hover {
   text-align: center;
 }
 
+.workflow-builder {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 80px;
+  border-top: 1px solid var(--border);
+}
+
+.workflow-builder__intro > p:not(.eyebrow) {
+  max-width: 510px;
+  margin: 24px 0 32px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.workflow-form {
+  display: grid;
+  gap: 10px;
+}
+
+.workflow-form label {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.workflow-form select {
+  border-radius: 8px;
+}
+
+.workflow-form button {
+  margin-top: 4px;
+  border-radius: 8px;
+}
+
+.workflow-output {
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background:
+    linear-gradient(150deg, rgb(139 92 246 / 11%), transparent 55%),
+    var(--surface);
+}
+
+.workflow-output__label {
+  margin-bottom: 20px;
+  color: var(--accent-bright);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.workflow-output ol {
+  display: grid;
+  gap: 10px;
+  padding: 0;
+  margin: 0;
+  counter-reset: workflow-step;
+  list-style: none;
+}
+
+.workflow-output li {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 14px;
+  align-items: center;
+  padding: 14px;
+  border: 1px solid rgb(255 255 255 / 6%);
+  border-radius: 9px;
+  background: rgb(255 255 255 / 3%);
+  color: var(--muted);
+  line-height: 1.45;
+  counter-increment: workflow-step;
+}
+
+.workflow-output li::before {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 50%;
+  background: rgb(77 227 193 / 10%);
+  color: var(--cyan);
+  content: counter(workflow-step);
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
 .repository-flow {
   display: grid;
   grid-template-columns: 0.8fr 1.2fr;
@@ -303,9 +397,9 @@ footer {
     grid-template-columns: 1fr;
   }
 
+  .workflow-builder,
   .repository-flow {
     grid-template-columns: 1fr;
     gap: 40px;
   }
 }
-

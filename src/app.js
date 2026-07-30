@@ -37,6 +37,55 @@ export const CAPABILITIES = [
   },
 ];
 
+const WORKFLOWS = {
+  feature: {
+    label: "Functionalitate noua",
+    steps: [
+      "Exploreaza structura si identifica punctele de integrare.",
+      "Creeaza un branch feat/ cu un nume descriptiv.",
+      "Implementeaza cerinta folosind conventiile proiectului.",
+      "Adauga teste pentru comportamentul nou si cazurile limita.",
+      "Creeaza un commit clar si publica branch-ul.",
+      "Deschide un Pull Request cu rezumat si dovezi de verificare.",
+    ],
+  },
+  bugfix: {
+    label: "Corectie de eroare",
+    steps: [
+      "Reproduce problema si urmareste cauza reala.",
+      "Creeaza un branch fix/ izolat de main.",
+      "Adauga un test care evidentiaza comportamentul incorect.",
+      "Corecteaza cauza fara sa schimbi comportamente fara legatura.",
+      "Ruleaza testele si publica un commit focalizat.",
+      "Deschide un Pull Request care explica problema si solutia.",
+    ],
+  },
+  documentation: {
+    label: "Documentatie",
+    steps: [
+      "Identifica instructiunile absente sau neactualizate.",
+      "Creeaza un branch docs/ pentru schimbare.",
+      "Actualizeaza exemplele si comenzile verificabile.",
+      "Verifica linkurile si coerenta cu implementarea curenta.",
+      "Creeaza commit-ul si publica branch-ul.",
+      "Deschide un Pull Request pregatit pentru review.",
+    ],
+  },
+};
+
+export function buildWorkflow(scenario) {
+  const workflow = WORKFLOWS[scenario];
+
+  if (!workflow) {
+    throw new RangeError(`Scenariul "${scenario}" nu este suportat.`);
+  }
+
+  return {
+    label: workflow.label,
+    steps: [...workflow.steps],
+  };
+}
+
 export function filterCapabilities(query, capabilities = CAPABILITIES) {
   const terms = query.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
 
@@ -121,7 +170,33 @@ function initializeCatalog() {
   render();
 }
 
-if (typeof document !== "undefined") {
-  initializeCatalog();
+function initializeWorkflowBuilder() {
+  const form = requireElement("workflow-form");
+  const scenarioSelect = requireElement("scenario");
+  const label = requireElement("workflow-label");
+  const stepList = requireElement("workflow-steps");
+
+  const render = () => {
+    const workflow = buildWorkflow(scenarioSelect.value);
+    const items = workflow.steps.map((step) => {
+      const item = document.createElement("li");
+      item.textContent = step;
+      return item;
+    });
+
+    label.textContent = workflow.label;
+    stepList.replaceChildren(...items);
+  };
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    render();
+  });
+  scenarioSelect.addEventListener("change", render);
+  render();
 }
 
+if (typeof document !== "undefined") {
+  initializeCatalog();
+  initializeWorkflowBuilder();
+}

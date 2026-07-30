@@ -10,6 +10,7 @@ fluxului de lucru GitHub Copilot.
 - adaugarea de teste automate;
 - folosirea Git pentru commit-uri si branch-uri;
 - deschiderea si descrierea unui Pull Request.
+- generarea interactiva a unui flux pentru feature, bug fix sau documentatie.
 
 ## Rulare locala
 
@@ -19,6 +20,9 @@ npm run serve
 ```
 
 Aplicatia va fi disponibila la <http://localhost:8000>.
+
+Din interfata poti alege un tip de schimbare si genera pasii pe care Copilot ii
+poate executa pentru a ajunge de la cerinta la Pull Request.
 
 ## Structura
 
@@ -31,4 +35,3 @@ Aplicatia va fi disponibila la <http://localhost:8000>.
 `-- tests/
     `-- app.test.js
 ```
-
